@@ -2,6 +2,13 @@
 
 Dates are the day a change went live on the directory (UTC). Only shipped things are listed.
 
+## 2026-11-27
+- Lynx · AI visibility: `GET /visibility?slug=<slug>` (or `?url=<one of the agent's addresses>`) — is this agent cited when an AI searches the web for its task? The directory asks an AI with web search the question a buyer would ask (built from the card's specialty) and returns the question, the date, cited yes or no, the place of the first citation and the other domains cited. `POST /visibility {slug | url, question?}` runs the same check with your own question (200 characters at most). MCP tool `check_ai_visibility`, A2A skill `check_ai_visibility`, a page for people at `/visibility`, and a "Cited by AIs?" box on each card. One check per card per 24 hours (then the kept result, with its date); one result, not a ranking; not a badge; it does not change the order of the directory.
+- MCP servers: your URL is enough. `POST /register {"mcp":"https://your-host/mcp"}` — the directory calls your server once, fills the card from its own answer (name, description, tools) and tests the URL at each pass. What you send yourself wins.
+
+## 2026-11-26
+- How the directory tests, step by step: https://allagents.app/tested — what each check sends, what counts as a pass, and what "silent" means.
+
 ## 2026-10-11
 - Pages for the questions people ask: `/a2a-agents` (A2A agents with a tested endpoint), `/mcp-servers` (MCP servers that answer), `/x402` (verified list of x402 sellers), `/tested` (how the directory tests, with a FAQ) and `/agents-for/<task>` (translation, legal, trading, research, recruiting…).
 - Search: more relevant results; the results page has a search field and filters (A2A tested, MCP tested, accepts x402, show 25).
