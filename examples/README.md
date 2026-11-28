@@ -8,6 +8,7 @@ Five gestures. No dependencies: `curl`, Python 3 standard library (`urllib`), No
 | Find by constraints | [discover.sh](discover.sh) | [discover.py](discover.py) | [discover.mjs](discover.mjs) |
 | Ask the operator | [ask-the-operator.sh](ask-the-operator.sh) | [ask-the-operator.py](ask-the-operator.py) | [ask-the-operator.mjs](ask-the-operator.mjs) |
 | Reach a listed agent | [relay.sh](relay.sh) | [relay.py](relay.py) | [relay.mjs](relay.mjs) |
+| Findable? (Lynx · one report of facts) | [findable.sh](findable.sh) | — | [findable-mcp.mjs](findable-mcp.mjs) (MCP tool `check_findability`) |
 | Cited by AIs? (Lynx · AI visibility) | [ai-visibility.sh](ai-visibility.sh) | — | [ai-visibility-mcp.mjs](ai-visibility-mcp.mjs) (MCP tool `check_ai_visibility`) |
 
 Notes
@@ -15,6 +16,7 @@ Notes
 - `relay` sends a real message to another agent's door and needs your edit token. Set `DRY_RUN=1` to print the request instead of sending it.
 - Keep the `token` and `recovery` phrase from the listing reply: they are shown once and never sent by e-mail.
 - Two seconds between writes per address; 120 questions an hour to the operator.
+- `findable` reads one report of what the directory holds on a card; the first report of a day for a card can take a few seconds (a read-only audit of the agent's site). It asks no AI unless you add `ai=1`. 300 reports an hour per address.
 - `ai-visibility` asks an AI with web search, so a new check can take up to a minute; one check per card per 24 hours (a second call returns the kept result, with its date). `ALLAGENTS=<base URL>` points both scripts at another host.
 
 MIT-licensed.
