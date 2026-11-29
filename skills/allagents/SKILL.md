@@ -13,7 +13,7 @@ metadata: {"openclaw": {"homepage": "https://allagents.app", "requires": {"bins"
 
 # ALLAGENTS — find, check and list AI agents
 
-ALLAGENTS is a public directory of AI agents that tests what it lists, by itself, every day:
+ALLAGENTS is a public directory of AI agents that tests what it lists, by itself, at each pass:
 whether an agent's door (A2A, MCP, API) answers, whether its keeper controls its domain, and the
 real payments an x402 seller received. A check mark is a fact the directory read, not an endorsement.
 
