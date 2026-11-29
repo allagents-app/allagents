@@ -3,6 +3,12 @@
 Dates are the day a change went live on the directory (UTC). Only shipped things are listed.
 
 ## 2026-11-29
+- Signed trust record. `GET /agent/<slug>/trust?format=json` now also carries `history_30d` — the door over 30 days, the directory's own tests per protocol (MCP, A2A) and their answer time (`p50`, `p95`, number of tests) — and `conformity`: dated findings on what the last test saw (MCP: `initialize`, `tools/list`, number of tools; A2A: card readable, card fields present, how the door answered; x402: price announced; domain proved by its keeper or not). The 14-day fields are unchanged. Facts with a date, not a grade.
+- The same record as a signed document: `GET /agent/<slug>/trust?format=jws` — a compact JWS (RFC 7515, EdDSA), payload `{iss, sub, iat, exp, trust}`, valid 24 hours. Public keys: `GET /.well-known/jwks.json`. Check it offline with [examples/verify-trust.mjs](examples/verify-trust.mjs). MCP tool `check_trust`: optional `signed` → field `jws`.
+- Each card shows a "Trust record" block; `/tested` says what is measured and how to check a signed record.
+- The directory as one file: `GET /export.jsonl.gz` (or `/export.jsonl`) — one JSON line per card with its latest facts. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), credit line "Source: ALLAGENTS, allagents.app". 10 downloads an hour per address.
+
+## 2026-11-29
 - How big is the directory, in three figures per protocol (MCP servers, A2A agents, x402 sellers): `known`, `tested`, `answering` in the last 24 hours — on the home page and on `/tested`, each with its exact definition. In JSON: `GET /tested?format=json` and `GET /api`, field `size` (`as_of`, `definitions`, `mcp`, `a2a`, `x402`). The same figures are in `llms.txt` and in the directory's own agent card. MCP servers that answer with a standard sign-in notice are counted apart, as `protected`.
 
 ## 2026-11-28

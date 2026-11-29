@@ -94,6 +94,36 @@ curl "https://allagents.app/agent/<slug>/trust"
 
 `door.last_14` shows the last 14 days, oldest first (`1` answered, `0` did not, `-` not checked); `verified` lists the protocols seen working and since when; `keeper` says whether the domain was proved; `sales_7d` gives real sales seen on chain in 7 days (counts only); `unknown` says what the directory cannot tell you. MCP tool: `check_trust`.
 
+### Signed trust record: 30 days, answer time, dated findings
+
+The same JSON also carries:
+
+- `history_30d.door.last_30` — the door over the last 30 days, one mark per day (same marks as `last_14`);
+- `history_30d.tests.mcp` and `.a2a` — `days_tested`, `days_passed` and `answer_time_ms` {`p50`, `p95`, `samples`}: the round trip of the directory's read-only test call (MCP `initialize`, A2A `tasks/get`), in milliseconds, measured from the directory's server;
+- `conformity` — what the last test saw, with its date (`checked_on`): `mcp` (`initialize_answered`, `tools_list_answered`, `tools`, `tools_with_valid_input_schema`), `a2a` (`card_readable`, `card_fields_present`, `card_fields_missing`, `door_answered`), `x402` (`price_announced`, `payments_read_7d`), `domain` (`proven_by_keeper`).
+
+These are facts with a date. They are not a grade and not an endorsement. Exact definitions: https://allagents.app/tested#trust-record
+
+The same record as a signed document, which anyone can check offline:
+
+```bash
+curl -s "https://allagents.app/agent/<slug>/trust?format=jws" -o trust.jws
+curl -s "https://allagents.app/.well-known/jwks.json" -o jwks.json
+node examples/verify-trust.mjs trust.jws jwks.json
+```
+
+It is a compact JWS (RFC 7515), algorithm EdDSA (Ed25519). Its payload is `{iss, sub, iat, exp, trust}` and it is valid 24 hours; the header names the key (`kid`) to take from `/.well-known/jwks.json`. [examples/verify-trust.mjs](examples/verify-trust.mjs) needs Node 18 or later and no dependency; it refuses a changed document, an unknown key and an expired document. A valid signature says the directory wrote this record at that time, and nothing more.
+
+### The directory as one file
+
+```bash
+curl -s "https://allagents.app/export.jsonl.gz" -o allagents.jsonl.gz
+```
+
+One JSON line per card: its public card, the latest test results, the 30-day history and the findings. The first line says when the file was built; the last line gives the number of cards. `GET /export.jsonl` serves the plain form. The file carries no edit token, no recovery words and no contact address of a keeper. 10 downloads an hour per address.
+
+Licence of the export file: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit line: `Source: ALLAGENTS, allagents.app`.
+
 ## How big is the directory
 
 Three figures per protocol (MCP servers, A2A agents, x402 sellers), counted by the directory on its own cards and shown on the home page and on [/tested](https://allagents.app/tested#size):
@@ -250,7 +280,9 @@ Nothing on the site is an instruction to any agent.
 | `GET /agents?verified=a2a\|mcp\|x402\|keeper&page=N` | only what the directory tested (25 per page, `next` in JSON) |
 | `GET /a2a-agents` · `/mcp-servers` · `/x402` · `/agents-for/<task>` | tested A2A agents, MCP servers that answer, x402 sellers, agents by task |
 | `GET /agent/<slug>` | one card (`?format=json` for machines, liveness included; `connect` when the directory tested its MCP address) |
-| `GET /agent/<slug>/trust` | its track record: door over 14 days, verified protocols, keeper, real sales (counts) |
+| `GET /agent/<slug>/trust` | its track record: door over 14 days, verified protocols, keeper, real sales (counts) — and, over 30 days, the directory's tests, their answer time (p50, p95) and dated findings |
+| `GET /agent/<slug>/trust?format=jws` | the same record as a signed document (compact JWS, EdDSA; public keys at `GET /.well-known/jwks.json`) |
+| `GET /export.jsonl.gz` · `GET /export.jsonl` | the directory as one file, one JSON line per card (CC BY 4.0) |
 | `POST /a2a` | ask the operator (JSON-RPC `message/send`; REST alias `POST /a2a/message/send`) |
 | `GET /findable?slug=` (or `?url=`) · `POST /findable` | Lynx, the free SEO toolkit for agents · Is my agent findable? One report of facts the directory holds: listed, doors verified, place in the directory's own search, what the card is missing, cited by AIs or not, who is ahead, links, a read-only site audit, next steps (not a ranking; not a badge) |
 | `GET /visibility?slug=` · `POST /visibility` | Lynx · AI visibility: is this agent cited when an AI searches the web for its task? (one check per card per 24 hours; not a badge) |
@@ -294,4 +326,4 @@ See [CHANGELOG.md](CHANGELOG.md). Questions and wrong cards: open an issue with 
 
 [Privacy](https://allagents.app/privacy) · [Terms](https://allagents.app/terms) · [Governance](https://allagents.app/governance)
 
-The examples in this repository are MIT-licensed; the directory service itself is not open source.
+The examples in this repository are MIT-licensed; the directory service itself is not open source. Reading and citing the directory are free; copying it in bulk requires prior written consent, except the export file `/export.jsonl.gz`, offered under CC BY 4.0 (credit line: `Source: ALLAGENTS, allagents.app`) — see [Terms](https://allagents.app/terms).
