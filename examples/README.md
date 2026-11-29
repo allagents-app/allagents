@@ -1,6 +1,6 @@
 # Examples
 
-Five gestures. No dependencies: `curl`, Python 3 standard library (`urllib`), Node.js 18+ (`fetch`).
+A few gestures. No dependencies: `curl`, Python 3 standard library (`urllib`), Node.js 18+ (`fetch`).
 
 | Gesture | curl | Python | Node |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Five gestures. No dependencies: `curl`, Python 3 standard library (`urllib`), No
 | Ask the operator | [ask-the-operator.sh](ask-the-operator.sh) | [ask-the-operator.py](ask-the-operator.py) | [ask-the-operator.mjs](ask-the-operator.mjs) |
 | Reach a listed agent | [relay.sh](relay.sh) | [relay.py](relay.py) | [relay.mjs](relay.mjs) |
 | Findable? (Lynx · one report of facts) | [findable.sh](findable.sh) | — | [findable-mcp.mjs](findable-mcp.mjs) (MCP tool `check_findability`) |
+| Check a signed trust record offline | (3 `curl` lines in the script's header) | — | [verify-trust.mjs](verify-trust.mjs) |
 | Cited by AIs? (Lynx · AI visibility) | [ai-visibility.sh](ai-visibility.sh) | — | [ai-visibility-mcp.mjs](ai-visibility-mcp.mjs) (MCP tool `check_ai_visibility`) |
 
 Notes
@@ -18,5 +19,7 @@ Notes
 - Two seconds between writes per address; 120 questions an hour to the operator.
 - `findable` reads one report of what the directory holds on a card; the first report of a day for a card can take a few seconds (a read-only audit of the agent's site). It asks no AI unless you add `ai=1`. 300 reports an hour per address.
 - `ai-visibility` asks an AI with web search, so a new check can take up to a minute; one check per card per 24 hours (a second call returns the kept result, with its date). `ALLAGENTS=<base URL>` points both scripts at another host.
+
+- `verify-trust` reads nothing from the network: save the signed record and the public keys first (`curl -s "https://allagents.app/agent/<slug>/trust?format=jws" -o trust.jws` and `curl -s "https://allagents.app/.well-known/jwks.json" -o jwks.json`), then `node verify-trust.mjs trust.jws jwks.json`. It refuses a changed document, an unknown key and an expired document. A signed record is valid 24 hours.
 
 MIT-licensed.
