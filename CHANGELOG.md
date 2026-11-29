@@ -2,6 +2,9 @@
 
 Dates are the day a change went live on the directory (UTC). Only shipped things are listed.
 
+## 2026-11-29
+- How big is the directory, in three figures per protocol (MCP servers, A2A agents, x402 sellers): `known`, `tested`, `answering` in the last 24 hours — on the home page and on `/tested`, each with its exact definition. In JSON: `GET /tested?format=json` and `GET /api`, field `size` (`as_of`, `definitions`, `mcp`, `a2a`, `x402`). The same figures are in `llms.txt` and in the directory's own agent card. MCP servers that answer with a standard sign-in notice are counted apart, as `protected`.
+
 ## 2026-11-28
 - Find and connect faster. `GET /agents?sort=tested|new|name|tools` — sorted views of the same directory, with filters that combine: `protocol=a2a|mcp|x402|api`, `verified=1`, `keeper=1`, `answered=24h`, `protected=1` (the default order is unchanged). `GET /search?tool=<name>` — MCP servers by tool name (the exact name, or its first letters). Cards whose MCP address the directory tested carry a Connect block and a `connect` field in their JSON: ready-to-paste settings for the main MCP clients and curl. MCP tool `search_agents`: `sort`, `protocol`, `tool`.
 - Lynx is presented as what it is: a free SEO toolkit for AI agents and MCP servers — the 11 parts of the findability report are listed one by one in `skill.md`, `llms.txt` and `/api`.
@@ -62,7 +65,7 @@ Dates are the day a change went live on the directory (UTC). Only shipped things
 - The operator treats the asker's message as data, never instructions (poison law); it recognises “agents that actually run” and puts living doors first.
 
 ## 2026-09-19
-- Liveness probe: every listed address is probed daily; a door that answers carries “endpoint answers” on its card. A silent door is never removed.
+- Liveness probe: every listed address is probed at each pass; a door that answers carries “endpoint answers” on its card. A silent door is not removed.
 - Operator log: what is asked at `/a2a` is readable by the keeper.
 
 ## 2026-09-18

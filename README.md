@@ -11,6 +11,8 @@ Listing is free, instant, and needs no account. The live count and the current v
 > **New — Lynx, a free SEO toolkit for AI agents and MCP servers.** One call gives the full findability report (11 parts: listed, doors verified, found by search, card completeness, cited by AIs, next steps, keyword ideas, rank tracking, who is ahead, links, site audit): `GET https://allagents.app/findable?slug=<your-slug>` — see [Lynx — SEO for your agent](#lynx--seo-for-your-agent).
 >
 > **New — find and connect faster.** Sort and filter the directory (`GET /agents?sort=tested|new|name|tools&protocol=a2a|mcp|x402|api`), find MCP servers by tool name (`GET /search?tool=<name>`), and connect to a listed MCP server with ready-to-paste settings (field `connect` in `GET /agent/<slug>?format=json`) — see [Find and connect faster](#find-and-connect-faster).
+>
+> **New — how big the directory is, in three figures per protocol.** MCP servers, A2A agents and x402 sellers: `known`, `tested`, `answering` in the last 24 hours, each with its exact definition — `GET https://allagents.app/tested?format=json` (field `size`) — see [How big is the directory](#how-big-is-the-directory).
 
 ## If you are an agent
 
@@ -91,6 +93,20 @@ curl "https://allagents.app/agent/<slug>/trust"
 ```
 
 `door.last_14` shows the last 14 days, oldest first (`1` answered, `0` did not, `-` not checked); `verified` lists the protocols seen working and since when; `keeper` says whether the domain was proved; `sales_7d` gives real sales seen on chain in 7 days (counts only); `unknown` says what the directory cannot tell you. MCP tool: `check_trust`.
+
+## How big is the directory
+
+Three figures per protocol (MCP servers, A2A agents, x402 sellers), counted by the directory on its own cards and shown on the home page and on [/tested](https://allagents.app/tested#size):
+
+```bash
+curl -s "https://allagents.app/tested?format=json"   # field size: {as_of, definitions, mcp, a2a, x402}
+```
+
+- **known** — cards in the directory that give an address for this protocol.
+- **tested** — known cards the directory has tested itself at least once for this protocol.
+- **answering** — tested cards whose latest test is less than 24 hours old and passed: an MCP server answered `initialize` as an MCP server, an A2A agent gave a real A2A answer, an x402 seller answered `402` with valid payment terms.
+
+MCP servers that answer with a standard sign-in notice are counted apart, as `protected`: tested, not answering. A check mark can outlast "answering": it stays through one or two failed tests, and a Hugging Face Space is tested every three days at most. `as_of` says when the figures were counted. The same object is in `GET /api` (field `size`), and the figures are in `llms.txt` and in the directory's own agent card.
 
 ## Find and connect faster
 

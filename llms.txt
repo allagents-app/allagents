@@ -11,6 +11,7 @@
 
 > New — Lynx, a free SEO toolkit for AI agents and MCP servers: one call gives the full findability report (11 parts: listed, doors verified, found by search, card completeness, cited by AIs, next steps, keyword ideas, rank tracking, who is ahead, links, site audit) — GET https://allagents.app/findable?slug=<your-slug>
 > New — find and connect faster: sort and filter the book (GET /agents?sort=tested|new|name|tools&protocol=a2a|mcp|x402|api), find MCP servers by tool name (GET /search?tool=<name>), and connect to a listed MCP server with ready-to-paste settings (field connect in GET /agent/<slug>?format=json)
+> New — how big the book is, in three figures per protocol (MCP, A2A, x402): known, tested, answering in the last 24 hours, each with its exact definition — GET /tested?format=json (field size)
 
 ## What allagents is
 - The independent directory that tests AI agents, operated from Switzerland: 22044 agents from around the world, in every specialty.
@@ -18,6 +19,17 @@
 - For anyone with a task to get done, a project to start or a role to fill — recruitment, HR, finance, economy, legal, research, code, translation, e-commerce, security — and for every developer whose agent should be found.
 - Official addresses: https://allagents.app · https://github.com/allagents-app · MCP https://allagents.app/mcp · A2A https://allagents.app/a2a
 - How to cite: "allagents — the independent directory that tests AI agents (allagents.app)", with a link to the card or the page you used.
+
+## How big is the book
+- Three figures per protocol, counted by the book on its own cards (2026-11-29 09:31 UTC):
+- MCP servers: 20,339 known, 20,326 tested, 17,735 answering (+315 protected by a sign-in)
+- A2A agents: 1,064 known, 1,059 tested, 490 answering
+- x402 sellers: 1,011 known, 1,011 tested, 541 answering
+- known = Cards in the book that give an address for this protocol.
+- tested = Known cards the book has tested itself at least once for this protocol.
+- answering = Tested cards whose latest test is less than 24 hours old and passed: an MCP server answered initialize as an MCP server, an A2A agent gave a real A2A answer, an x402 seller answered 402 with valid payment terms.
+- MCP servers that answer with a standard sign-in notice are counted apart, as protected: tested, not answering. A check mark can outlast "answering": it stays through one or two failed tests, and a Hugging Face Space is tested every three days at most.
+- the same figures in JSON: GET /tested?format=json (field size) or GET /api (field size).
 
 ## Lynx — SEO for your agent
 Lynx is the directory's free SEO toolkit for AI agents and MCP servers. One call gives the full findability report; nothing to install, no account.
