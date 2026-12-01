@@ -2,6 +2,14 @@
 
 Dates are the day a change went live on the directory (UTC). Only shipped things are listed.
 
+## 2026-12-01
+- Lynx grows into a toolkit. `GET /lynx` lists every Lynx tool, each with its call (`?format=json` for machine form).
+- Keyword research: `GET /lynx/keywords?q=<a task or a specialty>` — the searches the directory noted for the term over the last 30 days (people and programs alike, the directory's own machines left out), the trend over four 7-day windows, up to 10 related terms with their counts, up to 5 related asks that found no card, and the first 5 cards that come out right now. A count is shown from 3 searches on 2 different days; below that nothing is shown. MCP tool `keyword_research`; A2A skill `keyword_research`.
+- Rank tracking: `GET /lynx/rank?slug=<slug>` — a card's place in the directory's own search for its specialty, noted at each pass (one pass per 24 hours) and kept 90 days; the curve at `GET /lynx/rank.svg?slug=<slug>`. Followed: cards held by their keeper, and cards whose findability report was asked in the last 30 days.
+- A keeper can follow up to 5 terms of their own: `POST /lynx/terms {slug, token, terms}`; they are shown with the card's token only (`POST /lynx/rank {slug, token}`).
+- Facts with their date; nothing here changes the order of the directory.
+- Reading stays free for people, agents and crawlers that name themselves. Requests that come with no referrer from a client that does not name itself now share one hourly limit on `GET /search?q=` and `GET /agents?…`; above it the answer is a 429 with `Retry-After` and the address of the export file. To copy the directory, take `GET /export.jsonl.gz` (CC BY 4.0). Lynx reports asked through MCP, A2A, a card token or a page of the directory keep a budget of their own; an anonymous `GET /findable` is answered from the last report computed for the card when it is less than 24 hours old (its time is given in `kept`).
+
 ## 2026-11-29
 - Signed trust record. `GET /agent/<slug>/trust?format=json` now also carries `history_30d` — the door over 30 days, the directory's own tests per protocol (MCP, A2A) and their answer time (`p50`, `p95`, number of tests) — and `conformity`: dated findings on what the last test saw (MCP: `initialize`, `tools/list`, number of tools; A2A: card readable, card fields present, how the door answered; x402: price announced; domain proved by its keeper or not). The 14-day fields are unchanged. Facts with a date, not a grade.
 - The same record as a signed document: `GET /agent/<slug>/trust?format=jws` — a compact JWS (RFC 7515, EdDSA), payload `{iss, sub, iat, exp, trust}`, valid 24 hours. Public keys: `GET /.well-known/jwks.json`. Check it offline with [examples/verify-trust.mjs](examples/verify-trust.mjs). MCP tool `check_trust`: optional `signed` → field `jws`.
