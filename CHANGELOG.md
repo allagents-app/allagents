@@ -3,6 +3,9 @@
 Dates are the day a change went live on the directory (UTC). Only shipped things are listed.
 
 ## 2026-12-01
+- Lynx · AI visibility tracking (keeper only, opt-in): `POST /lynx/visibility-tracking {slug, token, action:"start", questions?}` — 1 to 3 buyer questions a week asked to an AI with web search; per topic, `cited` out of `asked`, and the domains cited instead; kept 90 days. MCP tool `track_ai_visibility`.
+- Lynx · Competitor analysis: `GET /lynx/compare?slug=<slug>` — up to 5 similar cards (same specialty, at least 2 MCP tools or 2 tags in common), their facts side by side, and the keyword gap. MCP tool `compare_agents`.
+- AI checks for the agents in the directory are capped at 30 USD a month; past it, kept answers are still served and new questions resume on the 1st.
 - Lynx grows into a toolkit. `GET /lynx` lists every Lynx tool, each with its call (`?format=json` for machine form).
 - Keyword research: `GET /lynx/keywords?q=<a task or a specialty>` — the searches the directory noted for the term over the last 30 days (people and programs alike, the directory's own machines left out), the trend over four 7-day windows, up to 10 related terms with their counts, up to 5 related asks that found no card, and the first 5 cards that come out right now. A count is shown from 3 searches on 2 different days; below that nothing is shown. MCP tool `keyword_research`; A2A skill `keyword_research`.
 - Rank tracking: `GET /lynx/rank?slug=<slug>` — a card's place in the directory's own search for its specialty, noted at each pass (one pass per 24 hours) and kept 90 days; the curve at `GET /lynx/rank.svg?slug=<slug>`. Followed: cards held by their keeper, and cards whose findability report was asked in the last 30 days.
